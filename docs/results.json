@@ -1,0 +1,38 @@
+{
+  "class_order": ["bearing_fault", "healthy", "imbalance", "looseness", "misalignment"],
+  "feature_groups": {
+    "protocol": "One fixed 80/20 split, 4,000 validation records, same HistGradientBoosting model throughout. Each group is added to the baseline on its own.",
+    "rows": [
+      {"name": "Baseline statistics", "features": 22, "class_f1": [0.9291, 0.7948, 0.9230, 0.7179, 0.8553], "macro_f1": 0.8440},
+      {"name": "+ waveform shape", "features": 30, "class_f1": [0.9441, 0.8236, 0.9361, 0.7533, 0.8816], "macro_f1": 0.8678},
+      {"name": "+ bearing frequencies", "features": 47, "class_f1": [0.9648, 0.8496, 0.9243, 0.8127, 0.8652], "macro_f1": 0.8833},
+      {"name": "+ noise-aware ratios", "features": 44, "class_f1": [0.9348, 0.9054, 0.9417, 0.9509, 0.9599], "macro_f1": 0.9385},
+      {"name": "+ shaft orders", "features": 44, "class_f1": [0.9375, 0.9273, 0.9501, 0.9756, 0.9791], "macro_f1": 0.9539},
+      {"name": "+ all four groups", "features": 99, "class_f1": [0.9669, 0.9416, 0.9527, 0.9757, 0.9741], "macro_f1": 0.9622}
+    ]
+  },
+  "model_progression": {
+    "protocol": "Out-of-fold predictions for 20,000 records, same five stratified folds throughout. macro_f1 pools all folds.",
+    "rows": [
+      {"name": "Spectral features, 99", "macro_f1": 0.9630, "folds": [0.9566, 0.9605, 0.9683, 0.9659, 0.9639]},
+      {"name": "Shaft and bearing fits, 155", "macro_f1": 0.9662, "folds": [0.9606, 0.9653, 0.9707, 0.9675, 0.9669]},
+      {"name": "+ joint tone fits, 194", "macro_f1": 0.9693, "folds": [0.9637, 0.9691, 0.9723, 0.9724, 0.9692]},
+      {"name": "+ bearing combs, 236", "macro_f1": 0.9718, "folds": [0.9658, 0.9717, 0.9736, 0.9753, 0.9725]},
+      {"name": "+ cyclic modulation, 306", "macro_f1": 0.9714, "folds": [0.9652, 0.9730, 0.9736, 0.9745, 0.9708]},
+      {"name": "+ healthy/imbalance specialist", "macro_f1": 0.9720, "folds": [0.9654, 0.9732, 0.9739, 0.9756, 0.9721]},
+      {"name": "Stack of five base learners", "macro_f1": 0.9730, "folds": [0.9662, 0.9749, 0.9752, 0.9755, 0.9729]}
+    ]
+  },
+  "final_model": {
+    "protocol": "Out-of-fold predictions for 20,000 records, five stratified folds. Rows are true classes, columns predicted classes.",
+    "macro_f1": 0.9730,
+    "accuracy": 0.9710,
+    "confusion_matrix": [
+      [3552, 101, 0, 22, 0],
+      [21, 5694, 96, 1, 9],
+      [0, 177, 3748, 0, 20],
+      [15, 11, 0, 2954, 26],
+      [0, 47, 19, 15, 3472]
+    ]
+  }
+}

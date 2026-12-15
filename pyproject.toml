@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factory-doctor"
+version = "0.1.0"
+description = "Physics-informed fault diagnosis for rotating machines from vibration signals"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.12"
+# Pinned: the trained models are pickled objects tied to these library versions.
+dependencies = [
+    "numpy==1.26.4",
+    "pandas==1.5.3",
+    "scipy==1.13.1",
+    "scikit-learn==1.6.1",
+    "joblib==1.6.0",
+    "lightgbm==4.7.0",
+    "catboost==1.2.10",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["model: needs the trained model bundle"]
+# Raised inside the pinned pandas by the pinned NumPy.
+filterwarnings = ["ignore:np.find_common_type is deprecated:DeprecationWarning"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B905"]

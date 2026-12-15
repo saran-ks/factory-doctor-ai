@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1184 400" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" role="img" aria-label="Architecture: a vibration signal and machine metadata feed shared and signal-model features, five base learners, and a logistic regression that outputs the diagnosis.">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a94a0"/></marker></defs>
+<rect width="1184" height="400" rx="12" fill="#ffffff"/>
+<text x="105" y="38" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1" fill="#666666">INPUT</text>
+<text x="350" y="38" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1" fill="#666666">FEATURES</text>
+<text x="675" y="38" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1" fill="#666666">BASE LEARNERS</text>
+<text x="931" y="38" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1" fill="#666666">STACKING</text>
+<text x="1101" y="38" text-anchor="middle" font-size="12" font-weight="600" letter-spacing="1" fill="#666666">OUTPUT</text>
+<rect x="20" y="95" width="170" height="86" rx="8" fill="#fff" stroke="#cfd6de"/>
+<text x="105.0" y="126.0" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">Vibration signal</text>
+<text x="105.0" y="144.0" text-anchor="middle" font-size="12" fill="#666666">2,048 samples</text>
+<text x="105.0" y="160.0" text-anchor="middle" font-size="12" fill="#666666">1 second at 2,048 Hz</text>
+<rect x="20" y="235" width="170" height="86" rx="8" fill="#fff" stroke="#cfd6de"/>
+<text x="105.0" y="266.0" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">Machine metadata</text>
+<text x="105.0" y="284.0" text-anchor="middle" font-size="12" fill="#666666">speed, load, power, age</text>
+<text x="105.0" y="300.0" text-anchor="middle" font-size="12" fill="#666666">type, bearing, mount</text>
+<rect x="240" y="60" width="220" height="78" rx="8" fill="#eaf3fe" stroke="#b6d5f8"/>
+<text x="350.0" y="87.0" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">Shared base, 155</text>
+<text x="350.0" y="105.0" text-anchor="middle" font-size="12" fill="#666666">spectra, shaft orders,</text>
+<text x="350.0" y="121.0" text-anchor="middle" font-size="12" fill="#666666">envelope, matched filters</text>
+<rect x="240" y="158" width="220" height="94" rx="8" fill="#eaf3fe" stroke="#b6d5f8"/>
+<text x="350.0" y="184.5" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">11 signal-model groups</text>
+<text x="350.0" y="202.5" text-anchor="middle" font-size="12" fill="#666666">joint tone fits, bearing combs,</text>
+<text x="350.0" y="218.5" text-anchor="middle" font-size="12" fill="#666666">impacts, modulation, orbit,</text>
+<text x="350.0" y="234.5" text-anchor="middle" font-size="12" fill="#666666">noise floor, resonance, ...</text>
+<rect x="240" y="272" width="220" height="78" rx="8" fill="#eaf3fe" stroke="#b6d5f8"/>
+<text x="350.0" y="299.0" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">Condition residuals</text>
+<text x="350.0" y="317.0" text-anchor="middle" font-size="12" fill="#666666">deviation from expected</text>
+<text x="350.0" y="333.0" text-anchor="middle" font-size="12" fill="#666666">healthy behavior</text>
+<rect x="565" y="56" width="220" height="50" rx="8" fill="#fff" stroke="#cfd6de"/>
+<text x="675.0" y="77.5" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Operating condition</text>
+<text x="675.0" y="95.5" text-anchor="middle" font-size="12" fill="#666666">LightGBM, 432 features</text>
+<rect x="565" y="114" width="220" height="50" rx="8" fill="#fff" stroke="#cfd6de"/>
+<text x="675.0" y="135.5" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Rotational pair</text>
+<text x="675.0" y="153.5" text-anchor="middle" font-size="12" fill="#666666">LightGBM, 306 + specialist</text>
+<rect x="565" y="172" width="220" height="50" rx="8" fill="#fff" stroke="#cfd6de"/>
+<text x="675.0" y="193.5" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Resonance</text>
+<text x="675.0" y="211.5" text-anchor="middle" font-size="12" fill="#666666">LightGBM, 247 features</text>
+<rect x="565" y="230" width="220" height="50" rx="8" fill="#fff" stroke="#cfd6de"/>
+<text x="675.0" y="251.5" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Bearing</text>
+<text x="675.0" y="269.5" text-anchor="middle" font-size="12" fill="#666666">LightGBM, 307 features</text>
+<rect x="565" y="288" width="220" height="50" rx="8" fill="#fff" stroke="#cfd6de"/>
+<text x="675.0" y="309.5" text-anchor="middle" font-size="13" font-weight="600" fill="#191919">Broad view</text>
+<text x="675.0" y="327.5" text-anchor="middle" font-size="12" fill="#666666">CatBoost, 388 features</text>
+<path d="M190 138 H236" fill="none" stroke="#8a94a0" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M190 278 H215 V205 H236" fill="none" stroke="#8a94a0" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M215 138 V205" fill="none" stroke="#8a94a0" stroke-width="1.6"/>
+<path d="M215 278 V311 H236" fill="none" stroke="#8a94a0" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M460 99 H510" fill="none" stroke="#8a94a0" stroke-width="1.6"/>
+<path d="M460 205 H510" fill="none" stroke="#8a94a0" stroke-width="1.6"/>
+<path d="M460 311 H510" fill="none" stroke="#8a94a0" stroke-width="1.6"/>
+<path d="M510 81 V313" fill="none" stroke="#8a94a0" stroke-width="1.6"/>
+<path d="M510 81 H561" fill="none" stroke="#8a94a0" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M510 139 H561" fill="none" stroke="#8a94a0" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M510 197 H561" fill="none" stroke="#8a94a0" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M510 255 H561" fill="none" stroke="#8a94a0" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M510 313 H561" fill="none" stroke="#8a94a0" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M785 81 H820" fill="none" stroke="#8a94a0" stroke-width="1.6"/>
+<path d="M785 139 H820" fill="none" stroke="#8a94a0" stroke-width="1.6"/>
+<path d="M785 197 H820" fill="none" stroke="#8a94a0" stroke-width="1.6"/>
+<path d="M785 255 H820" fill="none" stroke="#8a94a0" stroke-width="1.6"/>
+<path d="M785 313 H820" fill="none" stroke="#8a94a0" stroke-width="1.6"/>
+<path d="M820 81 V313" fill="none" stroke="#8a94a0" stroke-width="1.6"/>
+<path d="M820 197 H854" fill="none" stroke="#8a94a0" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="858" y="145" width="146" height="104" rx="8" fill="#257de0" stroke="#257de0"/>
+<text x="931.0" y="185.0" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Logistic regression</text>
+<text x="931.0" y="203.0" text-anchor="middle" font-size="12" fill="#e6f0fd">5 models × 5 classes</text>
+<text x="931.0" y="219.0" text-anchor="middle" font-size="12" fill="#e6f0fd">= 25 probabilities</text>
+<path d="M1004 197 H1034" fill="none" stroke="#8a94a0" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="1038" y="125" width="126" height="144" rx="8" fill="#fff" stroke="#cfd6de"/>
+<text x="1101.0" y="168.0" text-anchor="middle" font-size="14" font-weight="600" fill="#191919">Diagnosis</text>
+<text x="1101.0" y="186.0" text-anchor="middle" font-size="12" fill="#666666">class</text>
+<text x="1101.0" y="202.0" text-anchor="middle" font-size="12" fill="#666666">probabilities</text>
+<text x="1101.0" y="218.0" text-anchor="middle" font-size="12" fill="#666666">input warnings</text>
+<text x="1101.0" y="234.0" text-anchor="middle" font-size="12" fill="#666666">stage timings</text>
+<text x="20" y="384" font-size="12" fill="#666666">Each base learner reads a different subset of the feature groups. The specialist re-splits probability between healthy and imbalance when those are the top two classes.</text>
+</svg>

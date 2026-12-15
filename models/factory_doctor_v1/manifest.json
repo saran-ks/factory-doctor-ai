@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0.0",
+  "model_version": "factory_doctor_v1",
+  "class_order": [
+    "bearing_fault",
+    "healthy",
+    "imbalance",
+    "looseness",
+    "misalignment"
+  ],
+  "stacking_input_order": [
+    "robust_dyn_bg_cond",
+    "rotational_pair",
+    "resonance",
+    "bearing_only",
+    "catboost"
+  ],
+  "base_learners": {
+    "robust_dyn_bg_cond": "LightGBM",
+    "rotational_pair": "LightGBM with a healthy/imbalance LightGBM specialist",
+    "resonance": "LightGBM",
+    "bearing_only": "LightGBM",
+    "catboost": "CatBoost"
+  },
+  "meta_model": "Logistic regression (C=0.15)",
+  "library_versions": {
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "joblib": "1.6.0"
+  },
+  "security_note": "Files ending in .joblib are pickle-based and can run code when loaded. Use this bundle only if you trust its source.",
+  "file_checksums_sha256": {
+    "base_models/bearing_only/feature_columns.json": "a7562ca893171416c249a469755678fc27e3138f3d4297ba502b975176e69cc2",
+    "base_models/bearing_only/model_full.joblib": "b07c04c3f77c136478371c38746ab4ff982a4a3c001f32f3f6b3c49ac653fbb6",
+    "base_models/catboost/feature_columns.json": "e7b1b9ddbe15ef66f2705c957196264288f52283a561a56819ca16168f1d4da8",
+    "base_models/catboost/model_full.joblib": "51d0036cd790d5ad7b9a409ac6aff9254ecc4942f4a1b51c00f221abf2278249",
+    "base_models/resonance/feature_columns.json": "fd24145320118329a421c03bbc8a02ffcb5fb3e7f41b799dc9876b7365f7ad81",
+    "base_models/resonance/model_full.joblib": "e6d6fec83003607d17b446a1540be268a1f2ea2c2e4112815b65f729e6ef290d",
+    "base_models/robust_dyn_bg_cond/condition_reference_full.joblib": "324fe80ad1bf9b77ce74d379819d3f7ffb8ebe8a3d3ad37fb4f5389fd33683ce",
+    "base_models/robust_dyn_bg_cond/feature_columns.json": "edf571217e1366635e937c2387fe29aaddaacf7caab6e728b1b5e3311948e1e0",
+    "base_models/robust_dyn_bg_cond/model_full.joblib": "9129a3e8fb9a4934a2d3dc151497a406a97a903e8dadb4241fc7b604c344b3a8",
+    "base_models/rotational_pair/base_feature_columns.json": "53e670f44d99440a068bc5dbe5bc5cb4b666d8dc5f76ceccfa7a12ba51bd7eed",
+    "base_models/rotational_pair/base_model_full.joblib": "1a80cc0d37e1a09319c5f2531ee57d01e869cd9ccfa21624633778017164502a",
+    "base_models/rotational_pair/specialist_model.joblib": "7019fefd9b2ef6b9b732c348f8bb4ce99ad1101dc56b9974aa4bbee410265bc6",
+    "base_models/rotational_pair/specialist_reference.joblib": "d10af9bc43d372ed45d19a315ab1f03b03e8ae76b82904a83cb6aadfeefdd080",
+    "bearing_geometry.csv": "f49ded83206c3fae9a7b1decab30298a41638e581d92affa27ad922ab77c9a7a",
+    "meta_model.joblib": "a31257ddf91e6e7aacb61fc33a87c670ce744ced83fa5a84e400f062d59fc862",
+    "type_rms_stats.json": "f6fb0d14fe3001506d878552b10ed4b955066640b7f016b1726005addc060859"
+  }
+}
